@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for You 💛</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px 15px;display:flex;justify-content:center;align-items:center;
+ overflow-x:hidden;background:
+ radial-gradient(ellipse at 15% 20%,#fffde8 0%,transparent 35%),
+ radial-gradient(ellipse at 85% 75%,#e9c77f 0%,transparent 38%),
+ radial-gradient(ellipse at 50% 50%,#fff5d5 0%,transparent 70%),
+ linear-gradient(135deg,#fff8dc,#f3dda5,#fff9e9);
+ font-family:Georgia,serif;color:#66513a
+}
+body:before,body:after{position:fixed;pointer-events:none;color:#c99d50;opacity:.35;letter-spacing:22px;line-height:115px;font-size:23px;animation:sparkleFloat 7s ease-in-out infinite alternate}
+body:before{content:"✧      ✦       ❀       ✧      ✦      ❀";inset:0}
+body:after{content:"✦      ✧      ✿       ✦      ✧";bottom:0;right:0;line-height:100px;animation-direction:alternate-reverse}
+.background-glow{position:fixed;width:300px;height:300px;border-radius:50%;background:#ffe9a0;filter:blur(100px);opacity:.35;top:10%;left:-100px;pointer-events:none;animation:glowMove 9s ease-in-out infinite alternate}
+@keyframes glowMove{to{transform:translate(70vw,40vh) scale(1.4)}}
+@keyframes sparkleFloat{from{transform:translateY(0);opacity:.2}to{transform:translateY(-18px);opacity:.55}}
+.sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sparkles span{position:absolute;color:#d6a94f;animation:sparkle 3s ease-in-out infinite alternate}
+.sparkles span:nth-child(1){top:10%;left:12%;font-size:25px}
+.sparkles span:nth-child(2){top:25%;right:13%;font-size:18px;animation-delay:1s}
+.sparkles span:nth-child(3){top:70%;left:8%;font-size:20px;animation-delay:2s}
+.sparkles span:nth-child(4){bottom:12%;right:10%;font-size:27px;animation-delay:.5s}
+.sparkles span:nth-child(5){top:48%;left:4%;font-size:15px;animation-delay:1.5s}
+.sparkles span:nth-child(6){top:15%;right:35%;font-size:16px;animation-delay:2.5s}
+@keyframes sparkle{from{opacity:.2;transform:scale(.7) rotate(0)}to{opacity:1;transform:scale(1.3) rotate(35deg)}}
+.container{position:relative;z-index:1;width:100%;max-width:680px;text-align:center}
+.intro{animation:fadeIn 1s ease}
+.envelope{width:220px;height:150px;margin:auto;background:linear-gradient(135deg,#d7ad83,#b98b62);border-radius:8px;display:grid;place-items:center;box-shadow:0 15px 35px #96733c44;position:relative}
+.envelope:after{content:"♥";color:#fff8e9;font-size:55px}
+.intro h1,.flower-section h1{font-size:31px;font-weight:normal;color:#987044}
+.intro p{color:#a58c67;font-size:14px;letter-spacing:1px}
+button{border:1px solid #c69c5e;padding:13px 30px;border-radius:30px;background:linear-gradient(135deg,#c49a5b,#a87b42);color:white;font-family:Georgia,serif;font-size:13px;letter-spacing:1.5px;cursor:pointer;margin-top:18px;transition:.3s;box-shadow:0 5px 15px #96733c33}
+button:hover{transform:translateY(-3px);background:#987044}
+.flower-section{display:none;animation:fadeIn 1s ease}
+.flower-section h1{margin-bottom:5px}
+.subtitle{color:#a68c5c;font-size:11px;letter-spacing:3px}
+.stage{width:100%;max-width:470px;height:470px;margin:15px auto 0;position:relative;overflow:hidden}
+.stage:before,.stage:after{position:absolute;color:#d7ac52;font-size:22px;opacity:0;pointer-events:none;z-index:6}
+.stage:before{content:"✧   ✦   ✧";top:18%;left:5%}
+.stage:after{content:"✦   ✧   ✦";right:4%;top:40%}
+.stage.animate:before,.stage.animate:after{animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.2;transform:scale(.8)}to{opacity:.9;transform:scale(1.2)}}
+.stems{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:1}
+.stage.animate .stems{animation:showStems 1.2s ease 3.8s forwards}
+@keyframes showStems{to{opacity:1}}
+.lily{position:absolute;width:80px;height:80px;z-index:3;opacity:0;left:var(--from-x);top:var(--from-y)}
+.stage.animate .lily{animation:gather 4.2s cubic-bezier(.2,.7,.25,1) forwards;animation-delay:var(--delay)}
+@keyframes gather{
+ 0%{opacity:0;left:var(--from-x);top:var(--from-y);transform:scale(.4) rotate(-35deg)}
+ 20%{opacity:1;transform:scale(.78) rotate(15deg)}
+ 55%{transform:scale(1) rotate(-12deg)}
+ 100%{opacity:1;left:var(--to-x);top:var(--to-y);transform:scale(.95) rotate(0)}
+}
+.petal{position:absolute;width:25px;height:47px;left:27px;top:-1px;border-radius:85% 15% 75% 25%;transform-origin:50% 100%;background:linear-gradient(90deg,var(--dark),var(--light),var(--main));border:1px solid var(--edge);box-shadow:inset 2px 0 5px #ffffff88;filter:drop-shadow(0 0 5px #fff5c9) drop-shadow(0 0 9px var(--light));animation:petalShimmer 2s ease-in-out infinite alternate}
+.petal:nth-child(1){transform:rotate(0)}
+.petal:nth-child(2){transform:rotate(60deg)}
+.petal:nth-child(3){transform:rotate(120deg)}
+.petal:nth-child(4){transform:rotate(180deg)}
+.petal:nth-child(5){transform:rotate(240deg)}
+.petal:nth-child(6){transform:rotate(300deg)}
+.pink{--main:#ee9aaf;--light:#ffd1d9;--dark:#d97591;--edge:#d47d91}
+.yellow{--main:#edc04e;--light:#fff0a6;--dark:#d9a331;--edge:#d9ae45}
+@keyframes petalShimmer{from{filter:brightness(1) drop-shadow(0 0 4px #fff2bd)}to{filter:brightness(1.2) drop-shadow(0 0 12px #fff0a6)}}
+.center{position:absolute;width:17px;height:17px;border-radius:50%;left:31px;top:31px;z-index:5;background:radial-gradient(circle,#fff0a5,#d49b39);border:2px solid #c18c3c;box-shadow:0 0 7px #ffe99a,0 0 15px #f5d36e,0 0 25px #ffe9a1;animation:centerGlow 1.8s ease-in-out infinite alternate}
+@keyframes centerGlow{to{box-shadow:0 0 12px #fff0a5,0 0 25px #f5d36e,0 0 35px #fff0a5}}
+.stamen{position:absolute;width:4px;height:19px;border-radius:5px;background:#987044;left:38px;top:19px;transform-origin:bottom;z-index:4}
+.stamen:nth-of-type(8){transform:rotate(45deg)}
+.stamen:nth-of-type(9){transform:rotate(-45deg)}
+
+/* More elegant layered bouquet wrapping */
+.wrapper{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:235px;height:155px;z-index:2}
+.wrap-back{position:absolute;bottom:0;left:13px;width:209px;height:148px;background:linear-gradient(115deg,#c99c78,#f0d4b7 45%,#c58d79);clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);filter:drop-shadow(0 8px 8px #785a3744)}
+.wrap-left{position:absolute;bottom:0;left:0;width:122px;height:142px;background:linear-gradient(120deg,#fff0d7,#dfb995);clip-path:polygon(0 0,100% 18%,70% 100%,20% 86%);opacity:.95}
+.wrap-right{position:absolute;bottom:0;right:0;width:122px;height:142px;background:linear-gradient(245deg,#f7e6c9,#c58f7e);clip-path:polygon(100% 0,0 18%,30% 100%,80% 86%);opacity:.95}
+.wrap-front{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:130px;height:132px;background:linear-gradient(100deg,#f5dfc7,#d6a78f,#f4d9bf);clip-path:polygon(0 0,100% 0,68% 100%,32% 100%);box-shadow:inset 0 0 12px #fff8}
+.wrap-band{position:absolute;bottom:23px;left:50%;transform:translateX(-50%);width:110px;height:17px;border-top:2px solid #fff0cf;border-bottom:2px solid #fff0cf;background:linear-gradient(90deg,#b87970,#e8b6a3,#b87970);z-index:3}
+.bow{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:78px;height:45px;z-index:5}
+.bow:before,.bow:after{content:"";position:absolute;width:36px;height:30px;background:linear-gradient(135deg,#d99a8e,#a95f62);box-shadow:inset 0 2px 5px #ffffff66}
+.bow:before{left:1px;transform:rotate(25deg);border-radius:80% 15% 70% 20%}
+.bow:after{right:1px;transform:rotate(65deg);border-radius:15% 80% 20% 70%}
+.bow-center{position:absolute;left:32px;top:12px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#f5d4a9,#9f5c55);z-index:6;box-shadow:0 0 5px #fff2d5}
+.ribbon-tail{position:absolute;bottom:0;left:34px;width:18px;height:42px;background:linear-gradient(90deg,#b96e6d,#e4aaa0);clip-path:polygon(0 0,100% 0,80% 100%,50% 82%,15% 100%);z-index:4;transform:rotate(12deg)}
+.ribbon-tail.right{left:auto;right:34px;transform:rotate(-12deg)}
+.letter-scene{display:none;position:relative;width:100%;min-height:600px;padding:55px 12px;overflow:hidden;border-radius:25px;background:radial-gradient(circle at 20% 20%,#fff6cf 0%,transparent 35%),radial-gradient(circle at 85% 80%,#dcb96d 0%,transparent 40%),linear-gradient(145deg,#f8e8b9,#fff8df,#e8cf92);box-shadow:inset 0 0 50px #b58c4933}
+.letter-scene:before{content:"✧  ❀  ✦  ❀  ✧";position:absolute;top:15px;left:0;width:100%;color:#bd9652;font-size:23px;letter-spacing:18px;opacity:.65}
+.letter-scene:after{content:"❀  ✦  ✧  ✦  ❀";position:absolute;bottom:12px;left:0;width:100%;color:#bd9652;font-size:20px;letter-spacing:14px;opacity:.65}
+.letter{display:block;position:relative;z-index:2;width:100%;max-width:490px;margin:0 auto;padding:48px 38px;text-align:left;opacity:0;transform:translateY(180px) scale(.78) rotate(-5deg);background:radial-gradient(ellipse at top left,#fffef4,transparent 65%),linear-gradient(145deg,#fffef8,#fff9e8,#f8edcf);border:1px solid #d8bd82;outline:5px double #e5d2a7;box-shadow:0 25px 70px #74552c44,0 0 30px #fff1b5,inset 0 0 35px #d8b97522;border-radius:4px}
+.letter.show{animation:letterFloatStop 2.8s cubic-bezier(.2,.75,.25,1) forwards}
+@keyframes letterFloatStop{0%{opacity:0;transform:translateY(180px) scale(.78) rotate(-5deg)}55%{opacity:1;transform:translateY(-18px) scale(1.02) rotate(2deg)}75%{transform:translateY(8px) scale(.99) rotate(-1deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+.letter:before{content:"✧";position:absolute;top:12px;left:17px;font-size:25px;color:#c49b55}
+.letter:after{content:"✧";position:absolute;right:17px;bottom:12px;font-size:25px;color:#c49b55}
+.letter-content{position:relative;z-index:1}
+.letter h2{text-align:center;font-size:30px;font-weight:normal;color:#a17a48;margin:0 0 17px;text-shadow:0 2px 8px #d7bd7c66}
+.small-line{width:75px;height:2px;background:linear-gradient(90deg,transparent,#cba66c,transparent);margin:0 auto 28px}
+.message{font-size:15px;line-height:1.95;white-space:pre-line;color:#66594b}
+.signature{text-align:right;margin-top:30px;color:#a17a48;font-style:italic;font-size:18px}
+.footer{text-align:center;color:#b39462;font-size:10px;margin-top:28px;letter-spacing:3px}
+.music-player{width:100%;max-width:350px;margin:24px auto 0;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #9d783a33}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:500px){.stage{height:430px}.letter-scene{padding:45px 10px}.letter{padding:38px 24px}.message{font-size:14px}.letter h2{font-size:25px}.wrapper{transform:translateX(-50%) scale(.9);transform-origin:bottom center}.lily{transform-origin:center}}
+</style>
+</head>
+<body>
+<div class="background-glow"></div>
+<div class="sparkles"><span>✧</span><span>✦</span><span>✧</span><span>❀</span><span>✦</span><span>✧</span></div>
+<div class="container">
+ <div class="intro" id="intro">
+  <div class="envelope"></div><h1>A Little Surprise</h1><p>Made with love, just for you.</p>
+  <button onclick="openFlowers()">OPEN ME ♡</button>
+ </div>
+ <div class="flower-section" id="flowers">
+  <h1>Just for You</h1><p class="subtitle">A BOUQUET OF LOVE</p>
+  <div class="stage" id="stage">
+   <svg class="stems" viewBox="0 0 470 470">
+    <g fill="none" stroke="#64866a" stroke-width="4" stroke-linecap="round">
+     <path d="M235 390 Q145 280 75 155"/><path d="M235 390 Q170 270 135 125"/>
+     <path d="M235 390 Q205 250 195 110"/><path d="M235 390 Q235 245 235 95"/>
+     <path d="M235 390 Q270 260 290 115"/><path d="M235 390 Q320 280 365 155"/>
+     <path d="M235 390 Q160 300 110 220"/><path d="M235 390 Q300 300 350 220"/>
+     <path d="M235 390 Q235 300 235 210"/>
+    </g>
+    <g fill="#789b79">
+     <path d="M190 320 Q125 265 130 305 Q155 335 190 320Z"/><path d="M280 320 Q345 265 340 305 Q315 335 280 320Z"/>
+     <path d="M185 275 Q125 230 135 260 Q155 285 185 275Z"/><path d="M285 275 Q345 230 335 260 Q315 285 285 275Z"/>
+     <path d="M215 350 Q155 315 165 345 Q185 365 215 350Z"/><path d="M255 350 Q315 315 305 345 Q285 365 255 350Z"/>
+    </g>
+   </svg>
+   <!-- Nine lilies float in from different directions and gather into the bouquet -->
+   <div class="lily pink" style="--from-x:2%;--from-y:2%;--to-x:12%;--to-y:32%;--delay:0s"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span><span class="stamen"></span><span class="stamen"></span></div>
+   <div class="lily yellow" style="--from-x:78%;--from-y:0%;--to-x:27%;--to-y:22%;--delay:.25s"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span><span class="stamen"></span><span class="stamen"></span></div>
+   <div class="lily pink" style="--from-x:42%;--from-y:0%;--to-x:43%;--to-y:18%;--delay:.5s"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span><span class="stamen"></span><span class="stamen"></span></div>
+   <div class="lily yellow" style="--from-x:85%;--from-y:43%;--to-x:63%;--to-y:30%;--delay:.75s"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span><span class="stamen"></span><span class="stamen"></span></div>
+   <div class="lily pink" style="--from-x:0%;--from-y:52%;--to-x:37%;--to-y:39%;--delay:1s"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span><span class="stamen"></span><span class="stamen"></span></div>
+   <div class="lily yellow" style="--from-x:70%;--from-y:65%;--to-x:54%;--to-y:43%;--delay:1.25s"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span><span class="stamen"></span><span class="stamen"></span></div>
+   <div class="lily pink" style="--from-x:20%;--from-y:75%;--to-x:20%;--to-y:43%;--delay:1.5s"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span><span class="stamen"></span><span class="stamen"></span></div>
+   <div class="lily yellow" style="--from-x:55%;--from-y:78%;--to-x:68%;--to-y:42%;--delay:1.75s"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span><span class="stamen"></span><span class="stamen"></span></div>
+   <div class="lily pink" style="--from-x:35%;--from-y:85%;--to-x:43%;--to-y:34%;--delay:2s"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="center"></span><span class="stamen"></span><span class="stamen"></span></div>
+   <div class="wrapper">
+    <div class="wrap-back"></div><div class="wrap-left"></div><div class="wrap-right"></div>
+    <div class="wrap-front"></div><div class="wrap-band"></div>
+    <div class="ribbon-tail"></div><div class="ribbon-tail right"></div>
+    <div class="bow"><div class="bow-center"></div></div>
+   </div>
+  </div>
+  <p class="subtitle">PINK & YELLOW LILIES ♡</p>
+  <button id="readButton" onclick="showLetter()" style="display:none">READ MY LETTER ♡</button>
+ </div>
+ <div class="letter-scene" id="letterScene">
+  <div class="letter">
+   <div class="letter-content">
+    <h2>To My Love 💛</h2><div class="small-line"></div>
+    <div class="message">Hi, Bisaya GF! HAHAHA. First of all, thank you for staying with me until December 30. It's kinda nice to think na umabot tayo sa ganitong day. And this date is also special because it's the day we first started talking.
+
+Sorry if hindi ako marunong gumawa ng proper bouquet, HAHAHA. I tried my best, though. I hope you appreciate this little gift.
+
+I also want to apologize for the times I argue with you and make you cry. I'm sorry for the moments when I hurt your feelings. I know I don't always get things right, but I'll keep trying to be better.
+
+Thank you for being part of my life and for all the memories we've made. I hope we continue to grow together and have more happy days ahead. I love you so much! 💙</div>
+    <div class="signature">Love, 💙</div><div class="footer">MADE ESPECIALLY FOR YOU</div>
+    <div class="music-player">
+     <iframe title="Spotify player for love. by wave to earth" src="https://open.spotify.com/embed/track/5mtTAScDytxMMqZj14NmlN?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<script>
+function openFlowers(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("flowers").style.display="block";
+ const stage=document.getElementById("stage");
+ requestAnimationFrame(()=>stage.classList.add("animate"));
+ setTimeout(()=>{document.getElementById("readButton").style.display="inline-block"},6200);
+}
+function showLetter(){
+ document.getElementById("flowers").style.display="none";
+ const scene=document.getElementById("letterScene");
+ const letter=scene.querySelector(".letter");
+ scene.style.display="block";
+ requestAnimationFrame(()=>letter.classList.add("show"));
+}
+</script>
+</body>
+</html>
