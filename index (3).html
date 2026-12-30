@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for You 💛</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#ffe99a;--pink:#ffb7d4;--blue:#a9d9ff;--ink:#72556b}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);
+ font-family:Georgia,"Times New Roman",serif;
+ background:
+  radial-gradient(ellipse at 12% 15%,#fff7c9 0,transparent 32%),
+  radial-gradient(ellipse at 88% 18%,#ffd8e9 0,transparent 32%),
+  radial-gradient(ellipse at 50% 100%,#cdeaff 0,transparent 42%),
+  linear-gradient(135deg,#fff9df,#ffe9ee 48%,#e6f5ff);
+}
+body:before,body:after{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.48;
+ background-image:radial-gradient(#fff 1.4px,transparent 1.8px);
+ background-size:43px 43px;
+ mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+body:after{background-size:71px 71px;background-position:19px 31px;opacity:.35}
+main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 16px}
+.scene{width:min(920px,100%);text-align:center}
+.kicker{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:#b18b68;margin-bottom:12px}
+h1{font-size:clamp(2rem,6vw,3.8rem);font-weight:normal;margin:0;color:#966b7f;text-shadow:0 2px 0 #fff}
+.subtitle{font-size:1rem;color:#a27e8c;margin:12px 0 24px}
+.stage{
+ position:relative;height:510px;max-width:760px;margin:0 auto 20px;
+ border-radius:48% 48% 30px 30px;
+ background:radial-gradient(ellipse at 50% 65%,rgba(255,255,255,.83),rgba(255,255,255,.22) 60%,transparent 72%);
+}
+.glow-orb{position:absolute;width:270px;height:270px;border-radius:50%;left:50%;top:45%;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,rgba(255,238,160,.5),rgba(255,220,238,.2) 55%,transparent 72%);
+ filter:blur(9px);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.18);opacity:.72}}
+.sparkle{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 9px 4px #fff2a8,0 0 20px 7px #ffd8e8;animation:twinkle 2.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.55)}50%{opacity:1;transform:scale(1.35)}}
+.flower{
+ --petal:#ffb7d4;--petal2:#ffe3ee;--center:#ffdb72;
+ position:absolute;width:126px;height:142px;left:50%;top:38%;
+ transform:translate(-50%,-50%);
+ filter:drop-shadow(0 0 10px color-mix(in srgb,var(--petal) 75%,white));
+ animation:floatIn 3.2s cubic-bezier(.2,.8,.2,1) both,flowerGlow 2.5s ease-in-out infinite;
+}
+.flower:nth-of-type(2){--petal:#ffb7d4;--petal2:#ffe5f0;--center:#ffdc76}
+.flower:nth-of-type(3){--petal:#ffe17c;--petal2:#fff3bd;--center:#fff0a0}
+.flower:nth-of-type(4){--petal:#9dd5ff;--petal2:#d9efff;--center:#ffe58b}
+.flower:nth-of-type(5){--petal:#ffc0dc;--petal2:#ffe9f2;--center:#ffdf81}
+.flower:nth-of-type(6){--petal:#ffe17c;--petal2:#fff3c8;--center:#ffda76}
+.flower:nth-of-type(7){--petal:#a9d9ff;--petal2:#e4f5ff;--center:#ffe28a}
+@keyframes flowerGlow{0%,100%{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--petal) 65%,white))}50%{filter:drop-shadow(0 0 18px var(--petal)) drop-shadow(0 0 27px #fff4b0)}}
+@keyframes floatIn{
+ 0%{opacity:0;left:var(--sx);top:var(--sy);transform:translate(-50%,-50%) rotate(var(--rot)) scale(.35)}
+ 42%{opacity:1}
+ 100%{opacity:1;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%) rotate(var(--endrot)) scale(var(--scale))}
+}
+.petal{
+ position:absolute;left:50%;top:42%;width:42px;height:76px;
+ border-radius:80% 18% 75% 18%;
+ background:linear-gradient(145deg,#fff 0%,var(--petal2) 23%,var(--petal) 70%,color-mix(in srgb,var(--petal) 65%,#b875a0));
+ transform-origin:50% 88%;
+ box-shadow:inset 3px 3px 9px rgba(255,255,255,.9),inset -3px -4px 8px rgba(164,94,132,.12),0 0 9px rgba(255,255,255,.8);
+}
+.petal.p1{transform:translate(-50%,-90%) rotate(0deg)}
+.petal.p2{transform:translate(-50%,-90%) rotate(60deg)}
+.petal.p3{transform:translate(-50%,-90%) rotate(120deg)}
+.petal.p4{transform:translate(-50%,-90%) rotate(180deg)}
+.petal.p5{transform:translate(-50%,-90%) rotate(240deg)}
+.petal.p6{transform:translate(-50%,-90%) rotate(300deg)}
+.flower:after{content:"";position:absolute;left:50%;top:39%;width:15px;height:15px;border-radius:50%;transform:translate(-50%,-50%);
+ background:radial-gradient(circle at 35% 30%,#fffbd1,var(--center) 55%,#d99a4e);box-shadow:0 0 12px 4px var(--center),0 0 23px 7px rgba(255,244,169,.6)}
+.stamen{position:absolute;left:50%;top:41%;width:3px;height:31px;background:linear-gradient(#fff2a8,#d99c5c);border-radius:3px;transform-origin:top;z-index:3}
+.stamen:after{content:"";position:absolute;top:27px;left:-2px;width:7px;height:7px;border-radius:50%;background:#ffe18b;box-shadow:0 0 7px #fff}
+.stamen.s1{transform:rotate(25deg)}.stamen.s2{transform:rotate(-25deg)}.stamen.s3{transform:rotate(0deg)}
+.stem{position:absolute;left:50%;top:52%;height:205px;width:4px;border-radius:8px;background:linear-gradient(90deg,#4c9c70,#b8e7a4,#438c68);transform:translateX(-50%) rotate(var(--stemrot));transform-origin:top;box-shadow:0 0 8px #a5edaa}
+.leaf{position:absolute;width:49px;height:23px;background:linear-gradient(135deg,#c7f0ae,#5caa78);border-radius:100% 0 100% 0;top:68%;left:50%;box-shadow:0 0 8px #c2f3b5}
+.leaf.l1{transform:translate(-85%,-50%) rotate(20deg)}.leaf.l2{transform:translate(-10%,-20%) rotate(195deg)}
+/* flower positions gather into a full, rounded bouquet */
+.f1{--sx:8%;--sy:20%;--tx:42%;--ty:32%;--rot:-70deg;--endrot:-20deg;--scale:1.02;animation-delay:0s,0s}
+.f2{--sx:88%;--sy:12%;--tx:58%;--ty:30%;--rot:80deg;--endrot:18deg;--scale:1.08;animation-delay:.25s,0s}
+.f3{--sx:18%;--sy:80%;--tx:32%;--ty:43%;--rot:-120deg;--endrot:-28deg;--scale:.92;animation-delay:.5s,0s}
+.f4{--sx:84%;--sy:82%;--tx:68%;--ty:43%;--rot:110deg;--endrot:30deg;--scale:.96;animation-delay:.75s,0s}
+.f5{--sx:50%;--sy:5%;--tx:50%;--ty:24%;--rot:0deg;--endrot:0deg;--scale:1.08;animation-delay:1s,0s}
+.f6{--sx:2%;--sy:48%;--tx:43%;--ty:48%;--rot:-90deg;--endrot:-10deg;--scale:.83;animation-delay:1.25s,0s}
+.f7{--sx:98%;--sy:50%;--tx:58%;--ty:48%;--rot:90deg;--endrot:12deg;--scale:.86;animation-delay:1.5s,0s}
+.wrapper{
+ position:absolute;left:50%;top:73%;width:250px;height:170px;transform:translate(-50%,-50%);
+ opacity:0;animation:wrapperIn 1.4s ease 2.8s forwards;
+}
+@keyframes wrapperIn{to{opacity:1}}
+.wrap-back{position:absolute;left:50%;top:0;transform:translateX(-50%);width:0;height:0;border-left:145px solid transparent;border-right:145px solid transparent;border-top:170px solid rgba(255,231,165,.83);filter:drop-shadow(0 7px 8px rgba(169,116,132,.15))}
+.wrap-front{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:0;height:0;border-left:120px solid transparent;border-right:120px solid transparent;border-top:115px solid rgba(255,190,214,.92);filter:drop-shadow(0 4px 8px rgba(169,116,132,.13))}
+.wrap-fold{position:absolute;left:50%;top:42px;transform:translateX(-50%);width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-top:82px solid rgba(255,249,220,.8)}
+.ribbon{position:absolute;left:50%;top:112px;transform:translateX(-50%);width:24px;height:46px;background:linear-gradient(90deg,#d88cb0,#ffe0eb,#d88cb0);border-radius:8px;z-index:4}
+.bow{position:absolute;left:50%;top:105px;transform:translateX(-50%);z-index:5}
+.bow:before,.bow:after{content:"";position:absolute;width:35px;height:24px;border:7px solid #d88cb0;border-radius:70% 70% 15% 70%;background:#ffe1ed}
+.bow:before{right:3px;transform:rotate(25deg)}.bow:after{left:3px;transform:scaleX(-1) rotate(25deg)}
+button{
+ border:0;border-radius:999px;padding:14px 27px;margin:9px;
+ font:600 .88rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+ color:#835c75;background:linear-gradient(120deg,#fff4b9,#ffd6e8,#d8efff);
+ box-shadow:0 8px 24px rgba(182,133,158,.23),inset 0 1px 0 white;cursor:pointer;transition:.25s;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(182,133,158,.34)}
+#openBtn{margin-top:0}
+#letterArea{display:none;max-width:690px;margin:26px auto 0;padding:clamp(23px,5vw,42px);
+ border:1px solid rgba(255,255,255,.85);border-radius:28px;
+ background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,248,230,.78));
+ box-shadow:0 18px 55px rgba(155,117,145,.16);text-align:left;backdrop-filter:blur(10px)}
+#letterArea h2{text-align:center;font-weight:normal;color:#a46f8c;font-size:1.8rem;margin:0 0 20px}
+#letterArea p{font-size:1.05rem;line-height:1.85;margin:0 0 15px}
+.signoff{text-align:right;color:#a46f8c;font-style:italic}
+.music{margin-top:22px;text-align:center}
+.music p{font: .78rem Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a17f91}
+iframe{border-radius:13px;max-width:100%}
+.footer{font: .75rem Arial,sans-serif;letter-spacing:.08em;color:#ad8e9c;margin-top:22px}
+@media(max-width:600px){
+ .stage{height:440px}.flower{width:105px;height:122px}.petal{width:36px;height:66px}
+ .wrapper{top:75%;transform:translate(-50%,-50%) scale(.82)}
+ .f1{--tx:42%;--ty:31%}.f2{--tx:58%;--ty:30%}
+ .f3{--tx:32%;--ty:43%}.f4{--tx:68%;--ty:43%}
+ .f5{--ty:24%}.f6{--tx:43%;--ty:48%}.f7{--tx:58%;--ty:48%}
+ #letterArea p{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="scene">
+ <div class="kicker">a little something, made with love</div>
+ <h1>For My GF 💛</h1>
+ <div class="subtitle">A bouquet made just for you. ✨</div>
+
+ <div class="stage" id="stage">
+  <div class="glow-orb"></div>
+  <div class="sparkle" style="left:18%;top:20%;animation-delay:.2s"></div>
+  <div class="sparkle" style="left:78%;top:16%;animation-delay:1s"></div>
+  <div class="sparkle" style="left:14%;top:58%;animation-delay:.7s"></div>
+  <div class="sparkle" style="left:85%;top:57%;animation-delay:1.4s"></div>
+  <div class="sparkle" style="left:50%;top:8%;animation-delay:.5s"></div>
+  <div class="sparkle" style="left:31%;top:34%;animation-delay:1.8s"></div>
+  <div class="sparkle" style="left:70%;top:35%;animation-delay:.9s"></div>
+
+  <div class="flower f1"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="stamen s1"></i><i class="stamen s2"></i><i class="stamen s3"></i><i class="stem"></i><i class="leaf l1"></i><i class="leaf l2"></i></div>
+  <div class="flower f2"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="stamen s1"></i><i class="stamen s2"></i><i class="stamen s3"></i><i class="stem"></i><i class="leaf l1"></i><i class="leaf l2"></i></div>
+  <div class="flower f3"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="stamen s1"></i><i class="stamen s2"></i><i class="stamen s3"></i><i class="stem"></i><i class="leaf l1"></i><i class="leaf l2"></i></div>
+  <div class="flower f4"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="stamen s1"></i><i class="stamen s2"></i><i class="stamen s3"></i><i class="stem"></i><i class="leaf l1"></i><i class="leaf l2"></i></div>
+  <div class="flower f5"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="stamen s1"></i><i class="stamen s2"></i><i class="stamen s3"></i><i class="stem"></i><i class="leaf l1"></i><i class="leaf l2"></i></div>
+  <div class="flower f6"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="stamen s1"></i><i class="stamen s2"></i><i class="stamen s3"></i><i class="stem"></i><i class="leaf l1"></i><i class="leaf l2"></i></div>
+  <div class="flower f7"><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="stamen s1"></i><i class="stamen s2"></i><i class="stamen s3"></i><i class="stem"></i><i class="leaf l1"></i><i class="leaf l2"></i></div>
+
+  <div class="wrapper"><div class="wrap-back"></div><div class="wrap-fold"></div><div class="wrap-front"></div><div class="ribbon"></div><div class="bow"></div></div>
+ </div>
+
+ <button id="openBtn" onclick="openGift()">Open your bouquet ✨</button>
+ <button id="letterBtn" style="display:none" onclick="showLetter()">Read my letter 💌</button>
+
+ <section id="letterArea">
+  <h2>A little letter for you 💗</h2>
+  <p>Hi, Bisaya GF! HAHAHA. First of all, thank you for staying with me until December 30 ambot lang. It’s kinda nice to think na umabot tayo sa ganitong day. And this date is also special because it’s the day we first started talking.</p>
+  <p>Sorry if hindi ako marunong gumawa ng proper bouquet, HAHAHA. I tried my best, though. I hope you appreciate this little gift.</p>
+  <p>I also want to apologize for the times I argue with you and make you cry. I’m sorry for the moments when I hurt your feelings. I know I don’t always get things right, but I’ll keep trying to be better naman.</p>
+  <p>Thank you for being part of my life and for all the memories we’ve made. I hope we continue to grow together and have more happy days ahead. I love you so much! 💙</p>
+  <p class="signoff">Always cheering for us. 💛</p>
+  <div class="music">
+   <p>A song for you 🎶</p>
+   <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/5mtTAScDytxMMqZj14NmlN?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
+ </section>
+ <div class="footer">made with patience, little details, and lots of love ✨</div>
+</section>
+</main>
+<script>
+function openGift(){
+ document.getElementById('openBtn').style.display='none';
+ document.getElementById('letterBtn').style.display='inline-block';
+ document.querySelector('.subtitle').textContent='A little bouquet, made just for you. 💐';
+}
+function showLetter(){
+ const area=document.getElementById('letterArea');
+ area.style.display='block';
+ document.getElementById('letterBtn').style.display='none';
+ area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
