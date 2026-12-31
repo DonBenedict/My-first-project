@@ -4,160 +4,317 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For LOVE 💙</title>
+<title>HAPPY NEW YEAR, LOVE! 💙</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;font-family:Arial,sans-serif;
- color:#fff;text-align:center;overflow-x:hidden;
- background:linear-gradient(135deg,#07152f,#142d59,#301c50);
- display:flex;justify-content:center;align-items:center;
+ margin:0;
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:white;
+ text-align:center;
+ background:linear-gradient(135deg,#071b45,#123d70,#501b68);
+ overflow-x:hidden;
 }
-#app{width:100%;max-width:650px;padding:25px;position:relative;z-index:2}
-.card{
- background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);
- border-radius:25px;padding:30px 22px;backdrop-filter:blur(12px);
- box-shadow:0 10px 40px #0005;
+
+.card,.photo-surprise{
+ width:min(90%,520px);
+ min-height:400px;
+ margin:60px auto;
+ padding:35px 22px;
+ border:1px solid #ffffff55;
+ border-radius:25px;
+ background:#ffffff18;
+ backdrop-filter:blur(12px);
+ box-shadow:0 0 35px #8bd5ff55;
+ position:relative;
+ overflow:hidden;
 }
-h1{font-size:clamp(28px,7vw,42px);color:#bce4ff}
-h2{font-size:25px}
-p{line-height:1.7}
+
+.hidden{display:none!important}
+
+h1{
+ color:#d7efff;
+ text-shadow:0 0 15px #77caff;
+}
+
+p{font-size:18px;line-height:1.6}
+
 button{
- border:0;border-radius:30px;padding:14px 22px;margin:8px;
- background:linear-gradient(135deg,#8bd3ff,#d7b5ff);
- color:#14213d;font-weight:bold;font-size:16px;cursor:pointer;
- transition:.2s;
+ border:0;
+ border-radius:30px;
+ padding:13px 27px;
+ margin:9px;
+ font-size:16px;
+ font-weight:bold;
+ color:#12345b;
+ background:linear-gradient(135deg,#fff,#a9dcff);
+ cursor:pointer;
+ box-shadow:0 0 15px #8bd5ff88;
 }
+
 button:hover{transform:scale(1.05)}
-.answer{display:block;width:100%;max-width:350px;margin:12px auto}
-.small{color:#d4e8ff;font-size:14px}
-.hidden{display:none}
-.flower{position:fixed;bottom:-40px;animation:floatUp 7s linear forwards;pointer-events:none}
-@keyframes floatUp{
- to{transform:translateY(-115vh) rotate(360deg);opacity:0}
+
+.answer{
+ display:block;
+ width:90%;
+ margin:13px auto;
 }
-.spark{position:fixed;font-size:24px;animation:burst 1.5s ease-out forwards;pointer-events:none}
-@keyframes burst{
- 0%{transform:scale(.2);opacity:1}
- 100%{transform:translate(var(--x),var(--y)) scale(1.8);opacity:0}
+
+.firework{
+ position:fixed;
+ pointer-events:none;
+ font-size:25px;
+ z-index:20;
+ animation:firework 1.8s ease-out forwards;
+}
+
+@keyframes firework{
+ 0%{transform:scale(.2);opacity:0}
+ 30%{transform:scale(1.5);opacity:1}
+ 100%{transform:scale(2.5) translateY(-60px);opacity:0}
+}
+
+.flower{
+ position:fixed;
+ bottom:-40px;
+ pointer-events:none;
+ z-index:2;
+ animation:flowerFloat 8s linear infinite;
+}
+
+@keyframes flowerFloat{
+ 0%{transform:translateY(0) rotate(0deg);opacity:0}
+ 15%{opacity:1}
+ 100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+/* PHOTO SURPRISE */
+.photo-surprise{
+ min-height:550px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+}
+
+.photo-title{
+ position:relative;
+ z-index:10;
+ font-size:clamp(30px,8vw,52px);
+ color:#fff;
+ text-shadow:0 0 15px #ff9bd1,0 0 30px #ff65b8;
+ animation:titleGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow{
+ from{transform:scale(1)}
+ to{transform:scale(1.08)}
+}
+
+.floating-photo{
+ position:absolute;
+ left:50%;
+ top:50%;
+ width:clamp(105px,25vw,175px);
+ height:clamp(140px,32vw,220px);
+ object-fit:cover;
+ border:4px solid white;
+ border-radius:18px;
+ box-shadow:0 0 25px #b9dfff;
+ opacity:0;
+ z-index:11;
+}
+
+.photo1{
+ animation:burst1 1.5s cubic-bezier(.2,.8,.2,1) forwards,
+ gentleFloat 3s ease-in-out 1.5s infinite alternate;
+}
+.photo2{
+ animation:burst2 1.5s cubic-bezier(.2,.8,.2,1) forwards,
+ gentleFloat 3.5s ease-in-out 1.5s infinite alternate;
+}
+.photo3{
+ animation:burst3 1.5s cubic-bezier(.2,.8,.2,1) forwards,
+ gentleFloat 4s ease-in-out 1.5s infinite alternate;
+}
+.photo4{
+ animation:burst4 1.5s cubic-bezier(.2,.8,.2,1) forwards,
+ gentleFloat 3.2s ease-in-out 1.5s infinite alternate;
+}
+
+@keyframes burst1{
+ from{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+ to{opacity:1;transform:translate(-125%,-135%) scale(1) rotate(-10deg)}
+}
+@keyframes burst2{
+ from{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+ to{opacity:1;transform:translate(25%,-135%) scale(1) rotate(10deg)}
+}
+@keyframes burst3{
+ from{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+ to{opacity:1;transform:translate(-125%,35%) scale(1) rotate(8deg)}
+}
+@keyframes burst4{
+ from{opacity:0;transform:translate(-50%,-50%) scale(.1)}
+ to{opacity:1;transform:translate(25%,35%) scale(1) rotate(-8deg)}
+}
+
+@keyframes gentleFloat{
+ from{margin-top:-8px}
+ to{margin-top:8px}
+}
+
+.photo-next{
+ position:absolute;
+ bottom:18px;
+ left:50%;
+ transform:translateX(-50%);
+ z-index:15;
+}
+
+@media(max-width:450px){
+ .photo-surprise{min-height:520px}
+ .floating-photo{
+  width:105px;
+  height:140px;
+ }
 }
 </style>
 </head>
-<body>
-<div id="app">
 
-<section class="card" id="q1">
- <div style="font-size:55px">🎁</div>
+<body>
+
+<section class="card" id="welcome">
  <h1>HELLO, LOVE! 💙</h1>
- <p>I have a few questions for you before your surprise.</p>
- <p class="small">Ready ka na ba?</p>
- <button onclick="show('question1')">LET'S START 💗</button>
+ <p>I made something special for you.</p>
+ <p>Ready ka na ba?</p>
+ <button onclick="show('question1')">OPEN MY SURPRISE 💗</button>
 </section>
 
 <section class="card hidden" id="question1">
- <h1>QUESTION 1</h1>
- <h2>Pogi ba ako? 😎</h2>
- <button class="answer" onclick="firstAnswer()">A. Yes</button>
- <button class="answer" onclick="firstAnswer()">B. Yes</button>
- <button class="answer" onclick="firstAnswer()">C. No</button>
+ <h1>QUESTION 1 😎</h1>
+ <p>Pogi ba ako?</p>
+ <button class="answer" onclick="show('firstSurprise')">A. Yes</button>
+ <button class="answer" onclick="show('firstSurprise')">B. Yes</button>
+ <button class="answer" onclick="show('firstSurprise')">C. No</button>
 </section>
 
-<section class="card hidden" id="surprise1">
- <div style="font-size:65px">🎆💐💙</div>
- <h1>SURPRISE, LOVE!</h1>
- <p>You got a little surprise because you made it through Question 1!</p>
- <p>Here's to more memories, laughter, and happiness together.</p>
+<section class="card hidden" id="firstSurprise">
+ <h1>SURPRISE, LOVE! 🎆</h1>
+ <p>Here's your first little surprise!</p>
+ <p>Happy New Year in advance! 💙</p>
  <button onclick="show('question2')">NEXT ➜</button>
 </section>
 
 <section class="card hidden" id="question2">
- <h1>QUESTION 2</h1>
- <p>A simply supported beam has a span of 6 meters and carries a uniformly distributed load of 20 kN/m over its entire length.</p>
- <p><b>What is the maximum bending moment?</b></p>
- <button class="answer" onclick="wrong()">A. 60 kN·m</button>
+ <h1>QUESTION 2 🏗️</h1>
+ <p>A simply supported beam has a span of 6 meters and carries a uniformly distributed load of 20 kN/m over its entire length. What is the maximum bending moment?</p>
+
+ <button class="answer" onclick="wrongAnswer()">A. 60 kN·m</button>
  <button class="answer" onclick="correctMath()">B. 90 kN·m</button>
- <button class="answer" onclick="wrong()">C. 120 kN·m</button>
- <button class="answer" onclick="wrong()">D. 180 kN·m</button>
- <p class="small" id="mathFeedback"></p>
+ <button class="answer" onclick="wrongAnswer()">C. 120 kN·m</button>
+ <button class="answer" onclick="wrongAnswer()">D. 180 kN·m</button>
+ <p id="feedback"></p>
+</section>
+
+<section class="photo-surprise hidden" id="photoSurprise">
+ <h1 class="photo-title">CUTIE BABY 💗</h1>
+
+ <img src="photo1.jpg" class="floating-photo photo1" alt="Photo 1">
+ <img src="photo2.jpg" class="floating-photo photo2" alt="Photo 2">
+ <img src="photo3.jpg" class="floating-photo photo3" alt="Photo 3">
+ <img src="photo4.jpg" class="floating-photo photo4" alt="Photo 4">
+
+ <button class="photo-next" onclick="show('question3')">NEXT ➜</button>
 </section>
 
 <section class="card hidden" id="question3">
- <h1>QUESTION 3 💙</h1>
- <h2>Did you enjoy playing Roblox with me all year long?</h2>
- <button class="answer" onclick="lastAnswer()">A. Yes</button>
- <button class="answer" onclick="lastAnswer()">B. Yes</button>
- <button class="answer" onclick="lastAnswer()">C. Of course!</button>
+ <h1>LAST QUESTION 💙</h1>
+ <p>Did you enjoy playing Roblox with me all year long?</p>
+ <button class="answer" onclick="show('final')">A. Yes</button>
+ <button class="answer" onclick="show('final')">B. Yes</button>
+ <button class="answer" onclick="show('final')">C. Of course!</button>
 </section>
 
 <section class="card hidden" id="final">
- <div style="font-size:65px">🎆🌸💙</div>
- <h1>HAPPY NEW YEAR, LOVE!</h1>
+ <h1>HAPPY NEW YEAR, LOVE! 🎆💙</h1>
  <h2>WELCOME TO 2027!</h2>
- <p>Thank you for all the Roblox games, laughs, memories, and little moments we shared this year.</p>
- <p>I hope we get to make even more memories together this 2027.</p>
- <p><b>More games, more laughs, and more years with you. 💙</b></p>
- <div style="font-size:40px">💐✨🎇</div>
+ <p>
+ Thank you for being part of my year.
+ I'm grateful for all our memories, laughs,
+ and every moment we spent together, especially
+ our Roblox adventures.
+ </p>
+ <p>
+ I hope this new year brings us more happiness,
+ more memories, and more reasons to smile.
+ </p>
+ <h2>Here's to another year with you! 💗</h2>
  <button onclick="celebrate()">MORE FIREWORKS! 🎆</button>
 </section>
 
-</div>
-
 <script>
 function show(id){
- document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));
+ document.querySelectorAll('.card,.photo-surprise')
+ .forEach(section=>section.classList.add('hidden'));
+
  document.getElementById(id).classList.remove('hidden');
- if(id==='surprise1'||id==='final') celebrate();
+
+ if(id==='photoSurprise'){
+  celebrate();
+  createFlowers();
+ }
 }
-function firstAnswer(){
- show('surprise1');
+
+function wrongAnswer(){
+ document.getElementById('feedback').innerText=
+ 'Not quite! Try again! 💙';
 }
-function wrong(){
- document.getElementById('mathFeedback').textContent=
- "Not quite! Try again, future engineer! 💙";
-}
+
 function correctMath(){
- document.getElementById('mathFeedback').textContent=
- "Correct! The maximum bending moment is 90 kN·m. Great job! 🎓";
- setTimeout(()=>show('question3'),1300);
+ document.getElementById('feedback').innerText=
+ 'Correct answer! Great job, love! 💙';
+
+ setTimeout(()=>{
+  show('photoSurprise');
+ },1300);
 }
-function lastAnswer(){
- show('final');
-}
+
 function celebrate(){
- for(let i=0;i<35;i++){
+ const symbols=['🎆','✨','💙','🎇','💗','🌸'];
+
+ for(let i=0;i<24;i++){
   setTimeout(()=>{
-   let s=document.createElement('div');
-   s.className='spark';
-   s.textContent=['✨','💙','🎆','💗','🌸'][Math.floor(Math.random()*5)];
-   s.style.left=Math.random()*100+'vw';
-   s.style.top=Math.random()*75+'vh';
-   s.style.setProperty('--x',(Math.random()-.5)*300+'px');
-   s.style.setProperty('--y',(Math.random()-.5)*300+'px');
-   document.body.appendChild(s);
-   setTimeout(()=>s.remove(),1600);
-  },i*35);
- }
- for(let i=0;i<15;i++){
-  setTimeout(()=>{
-   let f=document.createElement('div');
-   f.className='flower';
-   f.textContent=['🌸','🌷','💐','🌼'][Math.floor(Math.random()*4)];
-   f.style.left=Math.random()*100+'vw';
-   f.style.fontSize=(20+Math.random()*25)+'px';
-   document.body.appendChild(f);
-   setTimeout(()=>f.remove(),7000);
-  },i*180);
+   const item=document.createElement('div');
+   item.className='firework';
+   item.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+   item.style.left=Math.random()*95+'vw';
+   item.style.top=Math.random()*85+'vh';
+   document.body.appendChild(item);
+
+   setTimeout(()=>item.remove(),1900);
+  },i*100);
  }
 }
-setInterval(()=>{
- let f=document.createElement('div');
- f.className='flower';
- f.textContent=['🌸','🌷','✨'][Math.floor(Math.random()*3)];
- f.style.left=Math.random()*100+'vw';
- f.style.fontSize='24px';
- document.body.appendChild(f);
- setTimeout(()=>f.remove(),7000);
-},1000);
+
+function createFlowers(){
+ for(let i=0;i<15;i++){
+  const flower=document.createElement('div');
+  flower.className='flower';
+  flower.innerText=['🌸','🌷','💗','✨'][Math.floor(Math.random()*4)];
+  flower.style.left=Math.random()*100+'vw';
+  flower.style.animationDelay=(Math.random()*5)+'s';
+  flower.style.fontSize=(18+Math.random()*18)+'px';
+  document.body.appendChild(flower);
+
+  setTimeout(()=>flower.remove(),10000);
+ }
+}
 </script>
+
 </body>
 </html>
+
