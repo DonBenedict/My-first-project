@@ -5,626 +5,162 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For LOVE 💙</title>
-
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- min-height:100vh;
- font-family:Georgia,serif;
- color:white;
- background:radial-gradient(circle at top,#214e79,#0b1c39 55%,#030916);
- overflow-x:hidden;
- text-align:center;
+ margin:0;min-height:100vh;font-family:Arial,sans-serif;
+ color:#fff;text-align:center;overflow-x:hidden;
+ background:linear-gradient(135deg,#07152f,#142d59,#301c50);
+ display:flex;justify-content:center;align-items:center;
 }
-
-#fireworks{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- z-index:0;
- pointer-events:none;
-}
-
-#flowers{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:5;
- overflow:hidden;
-}
-
-.page{
- position:relative;
- z-index:2;
- display:none;
- min-height:100vh;
- padding:35px 18px;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- animation:appear 1s ease;
-}
-
-.page.active{display:flex}
-
-@keyframes appear{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.small{
- color:#ffe3a1;
- font:11px Arial;
- letter-spacing:4px;
-}
-
-h1{
- font-size:clamp(45px,10vw,80px);
- margin:20px 0;
- font-weight:normal;
- text-shadow:0 0 30px #a9d9ff77;
-}
-
-h1 span{color:#ffe3a1;font-style:italic}
-
-.subtitle{
- font:15px/1.8 Arial;
- color:#d1e5f8;
- max-width:450px;
-}
-
-button{
- border:1px solid #ffe3a1;
- border-radius:40px;
- padding:15px 28px;
- background:linear-gradient(120deg,#d8ad61,#ffe8ae);
- color:#142c4b;
- font-weight:bold;
- letter-spacing:1px;
- cursor:pointer;
- margin-top:25px;
- transition:.3s;
-}
-
-button:hover{
- transform:scale(1.07);
- box-shadow:0 0 25px #ffe3a188;
-}
-
-/* GIFT BOX */
-
-.gift{
- position:relative;
- width:190px;
- height:150px;
- margin:55px auto 30px;
- cursor:pointer;
- animation:bounce 2s infinite;
-}
-
-@keyframes bounce{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-13px)}
-}
-
-.gift-body{
- position:absolute;
- bottom:0;
- width:190px;
- height:115px;
- background:linear-gradient(120deg,#174e83,#367ab0);
- border:2px solid #b8ddff;
- border-radius:5px;
- box-shadow:0 12px 35px #0008;
-}
-
-.gift-body:before{
- content:"";
- position:absolute;
- left:75px;
- width:35px;
- height:100%;
- background:linear-gradient(90deg,#e2bd72,#fff0ba,#c99a4e);
-}
-
-.gift-lid{
- position:absolute;
- top:15px;
- left:-10px;
- width:210px;
- height:40px;
- border-radius:6px;
- background:linear-gradient(120deg,#225f99,#4789bd);
- border:2px solid #d0eaff;
- z-index:2;
-}
-
-.gift-lid:before{
- content:"";
- position:absolute;
- left:85px;
- width:35px;
- height:100%;
- background:linear-gradient(90deg,#e2bd72,#fff0ba,#c99a4e);
-}
-
-.bow{
- position:absolute;
- top:-25px;
- left:73px;
- width:45px;
- height:40px;
- z-index:3;
-}
-
-.bow:before,.bow:after{
- content:"";
- position:absolute;
- width:32px;
- height:24px;
- border:7px solid #ffe3a1;
- border-radius:50% 50% 0 50%;
-}
-
-.bow:before{left:-18px;transform:rotate(25deg)}
-.bow:after{left:20px;transform:rotate(65deg)}
-
-.gift-label{
- position:absolute;
- z-index:4;
- bottom:35px;
- left:0;
- right:0;
- color:#fff0bd;
- font-size:18px;
- letter-spacing:3px;
-}
-
-/* CONTENT CARDS */
-
+#app{width:100%;max-width:650px;padding:25px;position:relative;z-index:2}
 .card{
- width:min(650px,100%);
- padding:clamp(24px,5vw,45px);
- background:linear-gradient(145deg,#f8f5ed,#e0edf8);
- color:#173653;
- border-radius:20px;
- box-shadow:0 20px 70px #0008;
- margin:25px auto;
+ background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);
+ border-radius:25px;padding:30px 22px;backdrop-filter:blur(12px);
+ box-shadow:0 10px 40px #0005;
 }
-
-.card h2{
- font-size:clamp(30px,6vw,43px);
- font-weight:normal;
- color:#204c76;
- margin:12px 0 25px;
+h1{font-size:clamp(28px,7vw,42px);color:#bce4ff}
+h2{font-size:25px}
+p{line-height:1.7}
+button{
+ border:0;border-radius:30px;padding:14px 22px;margin:8px;
+ background:linear-gradient(135deg,#8bd3ff,#d7b5ff);
+ color:#14213d;font-weight:bold;font-size:16px;cursor:pointer;
+ transition:.2s;
 }
-
-.card p{
- font-size:16px;
- line-height:1.9;
+button:hover{transform:scale(1.05)}
+.answer{display:block;width:100%;max-width:350px;margin:12px auto}
+.small{color:#d4e8ff;font-size:14px}
+.hidden{display:none}
+#effects{position:fixed;inset:0;pointer-events:none;z-index:1}
+.flower{position:fixed;bottom:-40px;animation:floatUp 7s linear forwards;pointer-events:none}
+@keyframes floatUp{
+ to{transform:translateY(-115vh) rotate(360deg);opacity:0}
 }
-
-.card .gold{
- color:#a67c36;
- font:11px Arial;
- letter-spacing:3px;
-}
-
-.wish{
- padding:18px;
- margin-top:22px;
- border-left:3px solid #c99d4c;
- background:#dce9f4;
- border-radius:0 12px 12px 0;
- text-align:left;
-}
-
-.memory{
- display:inline-block;
- padding:16px;
- margin:8px;
- border-radius:12px;
- background:#dce9f4;
- color:#214a70;
- min-width:130px;
-}
-
-.memory span{font-size:30px;display:block;margin-bottom:10px}
-
-.heart{
- font-size:55px;
- animation:heartbeat 1s infinite;
-}
-
-@keyframes heartbeat{
- 50%{transform:scale(1.2)}
-}
-
-.footer{
- font:10px Arial;
- color:#b8d3ec;
- letter-spacing:3px;
- margin-top:35px;
+.spark{position:fixed;font-size:24px;animation:burst 1.5s ease-out forwards;pointer-events:none}
+@keyframes burst{
+ 0%{transform:scale(.2);opacity:1}
+ 100%{transform:translate(var(--x),var(--y)) scale(1.8);opacity:0}
 }
 </style>
 </head>
-
 <body>
+<div id="effects"></div>
+<div id="app">
 
-<canvas id="fireworks"></canvas>
-<div id="flowers"></div>
-
-<!-- PAGE 1 -->
-
-<section class="page active" id="page1">
-
- <div class="small">A NEW YEAR GIFT</div>
-
- <h1>LOVE <span>💙</span></h1>
-
- <p class="subtitle">
- Someone special is waiting for you...
- </p>
-
- <div class="gift" onclick="openGift()">
-  <div class="gift-lid"></div>
-  <div class="bow"></div>
-  <div class="gift-body"></div>
-  <div class="gift-label">LOVE</div>
- </div>
-
- <button onclick="openGift()">OPEN YOUR GIFT 🎁</button>
-
- <div class="footer">MADE WITH LOVE · 2027</div>
-
+<section class="card" id="q1">
+ <div style="font-size:55px">🎁</div>
+ <h1>HELLO, LOVE! 💙</h1>
+ <p>I have a few questions for you before your surprise.</p>
+ <p class="small">Ready ka na ba?</p>
+ <button onclick="show('question1')">LET'S START 💗</button>
 </section>
 
-<!-- PAGE 2 -->
-
-<section class="page" id="page2">
-
- <div class="small">SURPRISE!</div>
-
- <h1>BOOM! 🎆</h1>
-
- <p class="subtitle">
- A new year, a new chapter,
- and more beautiful moments waiting for us.
- </p>
-
- <div class="heart">💙</div>
-
- <button onclick="nextPage(3)">NEXT SURPRISE →</button>
-
+<section class="card hidden" id="question1">
+ <h1>QUESTION 1</h1>
+ <h2>Pogi ba ako? 😎</h2>
+ <button class="answer" onclick="firstAnswer()">A. Yes</button>
+ <button class="answer" onclick="firstAnswer()">B. Yes</button>
+ <button class="answer" onclick="firstAnswer()">C. No</button>
 </section>
 
-<!-- PAGE 3 -->
-
-<section class="page" id="page3">
-
- <div class="card">
-
-  <div class="gold">A LETTER FROM MY HEART</div>
-
-  <h2>To my LOVE, 💙</h2>
-
-  <p>
-  As we welcome another year, I want you to know
-  how thankful I am to have you in my life.
-  </p>
-
-  <p>
-  Thank you for every conversation, every laugh,
-  every little moment, and every memory we've
-  created together.
-  </p>
-
-  <p>
-  I hope this year brings you happiness, peace,
-  success, and everything your heart has been
-  wishing for.
-  </p>
-
-  <p>
-  I know we won't always have perfect days,
-  but I hope we continue to understand each other,
-  support each other, and choose to grow together.
-  </p>
-
-  <p>
-  No matter what this new year brings,
-  I hope we make more beautiful memories
-  and give each other more reasons to smile.
-  </p>
-
-  <p style="font-style:italic;color:#315c82">
-  Happy New Year, love. I love you. 💙
-  </p>
-
- </div>
-
- <button onclick="nextPage(4)">NEXT SURPRISE →</button>
-
+<section class="card hidden" id="surprise1">
+ <div style="font-size:65px">🎆💐💙</div>
+ <h1>SURPRISE, LOVE!</h1>
+ <p>You got a little surprise because you made it through Question 1!</p>
+ <p>Here's to more memories, laughter, and happiness together.</p>
+ <button onclick="show('question2')">NEXT ➜</button>
 </section>
 
-<!-- PAGE 4 -->
-
-<section class="page" id="page4">
-
- <div class="card">
-
-  <div class="gold">MY WISHES FOR US</div>
-
-  <h2>Our 2027 Chapter ✨</h2>
-
-  <div class="memory">
-   <span>💙</span>
-   More love
-  </div>
-
-  <div class="memory">
-   <span>🌷</span>
-   More memories
-  </div>
-
-  <div class="memory">
-   <span>🌟</span>
-   More adventures
-  </div>
-
-  <div class="memory">
-   <span>🤍</span>
-   More understanding
-  </div>
-
-  <div class="memory">
-   <span>♾️</span>
-   More moments together
-  </div>
-
-  <div class="wish">
-   <p>
-   My wish is that we continue to be each other's
-   reason to smile, even on the simplest days.
-   May we always find reasons to appreciate
-   what we have.
-   </p>
-  </div>
-
- </div>
-
- <button onclick="nextPage(5)">ONE LAST SURPRISE →</button>
-
+<section class="card hidden" id="question2">
+ <h1>QUESTION 2</h1>
+ <p><b>CIVIL ENGINEERING CHALLENGE</b> 🏗️</p>
+ <p>A simply supported beam has a span of 6 meters and carries a uniformly distributed load of 20 kN/m over its entire length.</p>
+ <p><b>What is the maximum bending moment?</b></p>
+ <button class="answer" onclick="wrong()">A. 60 kN·m</button>
+ <button class="answer" onclick="correctMath()">B. 90 kN·m</button>
+ <button class="answer" onclick="wrong()">C. 120 kN·m</button>
+ <button class="answer" onclick="wrong()">D. 180 kN·m</button>
+ <p class="small" id="mathFeedback"></p>
 </section>
 
-<!-- PAGE 5 -->
-
-<section class="page" id="page5">
-
- <div class="small">HERE'S TO US</div>
-
- <h1>HAPPY NEW YEAR!</h1>
-
- <h1><span>2027</span> 🎆</h1>
-
- <div class="heart">❤️</div>
-
- <p class="subtitle">
- Another year, another chapter,
- and another chance to make beautiful memories.
- </p>
-
- <h2 style="color:#ffe3a1;font-weight:normal">
- I LOVE YOU, LOVE! 💙
- </h2>
-
- <p class="subtitle">
- Thank you for being part of my world.
- </p>
-
- <div class="footer">FOREVER A SPECIAL CHAPTER</div>
-
+<section class="card hidden" id="question3">
+ <h1>QUESTION 3 💙</h1>
+ <h2>Did you enjoy playing Roblox with me all year long?</h2>
+ <button class="answer" onclick="lastAnswer()">A. Yes</button>
+ <button class="answer" onclick="lastAnswer()">B. Yes</button>
+ <button class="answer" onclick="lastAnswer()">C. Of course!</button>
 </section>
+
+<section class="card hidden" id="final">
+ <div style="font-size:65px">🎆🌸💙</div>
+ <h1>HAPPY NEW YEAR, LOVE!</h1>
+ <h2>WELCOME TO 2027!</h2>
+ <p>Thank you for all the Roblox games, laughs, memories, and little moments we shared this year.</p>
+ <p>I hope we get to make even more memories together this 2027.</p>
+ <p><b>More games, more laughs, and more years with you. 💙</b></p>
+ <div style="font-size:40px">💐✨🎇</div>
+ <button onclick="celebrate()">MORE FIREWORKS! 🎆</button>
+</section>
+
+</div>
 
 <script>
-
-/* PAGE NAVIGATION */
-
-function nextPage(number){
-
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
-
- const page=document.getElementById("page"+number);
- page.classList.add("active");
-
- window.scrollTo({top:0,behavior:"smooth"});
-
- if(number===5){
-  grandFinale();
- }else{
-  for(let i=0;i<5;i++){
-   setTimeout(launch,i*200);
-  }
- }
+function show(id){
+ document.querySelectorAll('.card').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ if(id==='surprise1'||id==='final') celebrate();
 }
-
-/* OPEN GIFT */
-
-function openGift(){
-
- for(let i=0;i<15;i++){
-  setTimeout(launch,i*100);
- }
-
- setTimeout(()=>{
-  nextPage(2);
- },700);
-
+function firstAnswer(){
+ show('surprise1');
 }
-
-/* FIREWORKS */
-
-const canvas=document.getElementById("fireworks");
-const ctx=canvas.getContext("2d");
-
-let W,H,rockets=[],particles=[];
-
-function resize(){
- W=canvas.width=innerWidth;
- H=canvas.height=innerHeight;
+function wrong(){
+ document.getElementById('mathFeedback').textContent=
+ "Not quite! Try again, future engineer! 💙";
 }
-
-resize();
-window.addEventListener("resize",resize);
-
-const colors=[
- "#ffe3a1","#ff80bd","#a9d9ff",
- "#ffffff","#c69bff","#ffb0a0"
-];
-
-function launch(){
-
- rockets.push({
-  x:Math.random()*W,
-  y:H,
-  target:Math.random()*H*.55+40,
-  speed:Math.random()*4+6,
-  color:colors[Math.floor(Math.random()*colors.length)]
- });
-
+function correctMath(){
+ document.getElementById('mathFeedback').textContent=
+ "Correct! The maximum bending moment is 90 kN·m. Great job! 🎓";
+ setTimeout(()=>show('question3'),1300);
 }
-
-function explode(x,y,color){
-
- for(let i=0;i<110;i++){
-
-  const angle=Math.random()*Math.PI*2;
-  const speed=Math.random()*6+1;
-
-  particles.push({
-   x,y,
-   vx:Math.cos(angle)*speed,
-   vy:Math.sin(angle)*speed,
-   life:Math.random()*45+35,
-   color,
-   size:Math.random()*3+1
-  });
-
- }
-
+function lastAnswer(){
+ show('final');
 }
-
-function animate(){
-
- ctx.clearRect(0,0,W,H);
-
- rockets.forEach((r,i)=>{
-
-  r.y-=r.speed;
-
-  ctx.fillStyle=r.color;
-  ctx.beginPath();
-  ctx.arc(r.x,r.y,3,0,Math.PI*2);
-  ctx.fill();
-
-  if(r.y<=r.target){
-   explode(r.x,r.y,r.color);
-   rockets.splice(i,1);
-  }
-
- });
-
- particles=particles.filter(p=>p.life>0);
-
- particles.forEach(p=>{
-
-  p.x+=p.vx;
-  p.y+=p.vy;
-
-  p.vx*=.985;
-  p.vy*=.985;
-  p.vy+=.035;
-
-  p.life--;
-
-  ctx.globalAlpha=Math.max(0,p.life/70);
-  ctx.fillStyle=p.color;
-  ctx.shadowBlur=12;
-  ctx.shadowColor=p.color;
-
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-  ctx.fill();
-
- });
-
- ctx.globalAlpha=1;
- ctx.shadowBlur=0;
-
- requestAnimationFrame(animate);
-
-}
-
-animate();
-
-/* RANDOM FIREWORKS */
-
-setInterval(launch,900);
-
-/* FLOATING FLOWERS */
-
-const flowerList=["🌸","🌷","🌹","🪷","💮","🌺","🌼"];
-
-function floatFlower(){
-
- const flower=document.createElement("div");
-
- flower.textContent=
- flowerList[Math.floor(Math.random()*flowerList.length)];
-
- flower.style.position="fixed";
- flower.style.left=Math.random()*100+"vw";
- flower.style.bottom="-60px";
- flower.style.fontSize=(22+Math.random()*25)+"px";
- flower.style.zIndex="5";
- flower.style.pointerEvents="none";
- flower.style.transition="transform 9s linear, opacity 9s";
-
- document.getElementById("flowers").appendChild(flower);
-
- requestAnimationFrame(()=>{
-  flower.style.transform=
-  "translateY(-120vh) rotate(600deg)";
-  flower.style.opacity="0";
- });
-
- setTimeout(()=>flower.remove(),9500);
-
-}
-
-setInterval(floatFlower,650);
-
-/* GRAND FINALE */
-
-function grandFinale(){
-
+function celebrate(){
  for(let i=0;i<35;i++){
-  setTimeout(launch,i*130);
+  setTimeout(()=>{
+   let s=document.createElement('div');
+   s.className='spark';
+   s.textContent=['✨','💙','🎆','💗','🌸'][Math.floor(Math.random()*5)];
+   s.style.left=Math.random()*100+'vw';
+   s.style.top=Math.random()*75+'vh';
+   s.style.setProperty('--x',(Math.random()-.5)*300+'px');
+   s.style.setProperty('--y',(Math.random()-.5)*300+'px');
+   document.body.appendChild(s);
+   setTimeout(()=>s.remove(),1600);
+  },i*35);
  }
-
- for(let i=0;i<30;i++){
-  setTimeout(floatFlower,i*150);
+ for(let i=0;i<15;i++){
+  setTimeout(()=>{
+   let f=document.createElement('div');
+   f.className='flower';
+   f.textContent=['🌸','🌷','💐','🌼'][Math.floor(Math.random()*4)];
+   f.style.left=Math.random()*100+'vw';
+   f.style.fontSize=(20+Math.random()*25)+'px';
+   document.body.appendChild(f);
+   setTimeout(()=>f.remove(),7000);
+  },i*180);
  }
-
 }
-
+setInterval(()=>{
+ let f=document.createElement('div');
+ f.className='flower';
+ f.textContent=['🌸','🌷','✨'][Math.floor(Math.random()*3)];
+ f.style.left=Math.random()*100+'vw';
+ f.style.fontSize='24px';
+ document.body.appendChild(f);
+ setTimeout(()=>f.remove(),7000);
+},1000);
 </script>
-
 </body>
 </html>
-
