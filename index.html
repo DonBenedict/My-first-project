@@ -4,205 +4,630 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For You, Love 💙</title>
+<title>For LOVE 💙</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;
- font-family:Georgia,serif;color:#fff;
- background:radial-gradient(ellipse at top,#24547d,#102746 48%,#050e22);
- overflow-x:hidden;text-align:center;
+ margin:0;
+ min-height:100vh;
+ font-family:Georgia,serif;
+ color:white;
+ background:radial-gradient(circle at top,#214e79,#0b1c39 55%,#030916);
+ overflow-x:hidden;
+ text-align:center;
 }
-#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-main{position:relative;z-index:1;padding:55px 18px}
-.eyebrow{font:11px Arial;letter-spacing:4px;color:#ffe3a1}
-h1{font-size:clamp(45px,9vw,75px);font-weight:normal}
-h1 span{color:#ffe3a1;font-style:italic}
-.subtitle{font:15px/1.7 Arial;color:#c8ddf1}
-.stars{color:#ffe3a1;font-size:24px;margin:30px}
-.envelope{
- position:relative;width:min(340px,88vw);height:210px;
- margin:35px auto;background:linear-gradient(140deg,#e4efff,#83add5);
- border-radius:10px;cursor:pointer;
- box-shadow:0 20px 60px #0008;
+
+#fireworks{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:0;
+ pointer-events:none;
 }
-.flap{
- position:absolute;top:0;width:100%;height:60%;
- background:#d9eaff;clip-path:polygon(0 0,100% 0,50% 100%);
- transform-origin:top;transition:transform .8s;z-index:3
+
+#flowers{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:5;
+ overflow:hidden;
 }
-.seal{
- position:absolute;top:50%;left:50%;
- transform:translate(-50%,-50%);
- background:linear-gradient(#ffe9ae,#bd8c3c);
- color:#183653;border-radius:50%;width:48px;height:48px;
- display:grid;place-items:center;z-index:4;font-size:23px
+
+.page{
+ position:relative;
+ z-index:2;
+ display:none;
+ min-height:100vh;
+ padding:35px 18px;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ animation:appear 1s ease;
 }
-.envelope.open .flap{transform:rotateX(180deg)}
-.tap{font:12px Arial;letter-spacing:2px;color:#d8eaff}
-.letter{
- display:none;max-width:650px;margin:35px auto;
- padding:30px;background:#f5f2e9;color:#193451;
- border-radius:16px;text-align:left;
- box-shadow:0 20px 70px #0008;
- animation:rise .8s ease
-}
-.letter.show{display:block}
-@keyframes rise{
- from{opacity:0;transform:translateY(25px)}
+
+.page.active{display:flex}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
  to{opacity:1;transform:translateY(0)}
 }
-.letter h2{font-size:35px;font-weight:normal;color:#214b73}
-.letter p{font-size:16px;line-height:1.9}
-.wish{
- padding:18px;background:#dce9f4;
- border-left:3px solid #c99d4c;margin-top:25px
+
+.small{
+ color:#ffe3a1;
+ font:11px Arial;
+ letter-spacing:4px;
 }
-.wish strong{font:11px Arial;letter-spacing:2px}
-.signature{font-style:italic;color:#315c82}
+
+h1{
+ font-size:clamp(45px,10vw,80px);
+ margin:20px 0;
+ font-weight:normal;
+ text-shadow:0 0 30px #a9d9ff77;
+}
+
+h1 span{color:#ffe3a1;font-style:italic}
+
+.subtitle{
+ font:15px/1.8 Arial;
+ color:#d1e5f8;
+ max-width:450px;
+}
+
 button{
- display:block;margin:25px auto 0;padding:12px 20px;
- border:1px solid #91abc7;border-radius:30px;
- background:transparent;color:#24476a;cursor:pointer
+ border:1px solid #ffe3a1;
+ border-radius:40px;
+ padding:15px 28px;
+ background:linear-gradient(120deg,#d8ad61,#ffe8ae);
+ color:#142c4b;
+ font-weight:bold;
+ letter-spacing:1px;
+ cursor:pointer;
+ margin-top:25px;
+ transition:.3s;
 }
-.footer{font:11px Arial;color:#abc5df;margin-top:40px;letter-spacing:2px}
+
+button:hover{
+ transform:scale(1.07);
+ box-shadow:0 0 25px #ffe3a188;
+}
+
+/* GIFT BOX */
+
+.gift{
+ position:relative;
+ width:190px;
+ height:150px;
+ margin:55px auto 30px;
+ cursor:pointer;
+ animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-13px)}
+}
+
+.gift-body{
+ position:absolute;
+ bottom:0;
+ width:190px;
+ height:115px;
+ background:linear-gradient(120deg,#174e83,#367ab0);
+ border:2px solid #b8ddff;
+ border-radius:5px;
+ box-shadow:0 12px 35px #0008;
+}
+
+.gift-body:before{
+ content:"";
+ position:absolute;
+ left:75px;
+ width:35px;
+ height:100%;
+ background:linear-gradient(90deg,#e2bd72,#fff0ba,#c99a4e);
+}
+
+.gift-lid{
+ position:absolute;
+ top:15px;
+ left:-10px;
+ width:210px;
+ height:40px;
+ border-radius:6px;
+ background:linear-gradient(120deg,#225f99,#4789bd);
+ border:2px solid #d0eaff;
+ z-index:2;
+}
+
+.gift-lid:before{
+ content:"";
+ position:absolute;
+ left:85px;
+ width:35px;
+ height:100%;
+ background:linear-gradient(90deg,#e2bd72,#fff0ba,#c99a4e);
+}
+
+.bow{
+ position:absolute;
+ top:-25px;
+ left:73px;
+ width:45px;
+ height:40px;
+ z-index:3;
+}
+
+.bow:before,.bow:after{
+ content:"";
+ position:absolute;
+ width:32px;
+ height:24px;
+ border:7px solid #ffe3a1;
+ border-radius:50% 50% 0 50%;
+}
+
+.bow:before{left:-18px;transform:rotate(25deg)}
+.bow:after{left:20px;transform:rotate(65deg)}
+
+.gift-label{
+ position:absolute;
+ z-index:4;
+ bottom:35px;
+ left:0;
+ right:0;
+ color:#fff0bd;
+ font-size:18px;
+ letter-spacing:3px;
+}
+
+/* CONTENT CARDS */
+
+.card{
+ width:min(650px,100%);
+ padding:clamp(24px,5vw,45px);
+ background:linear-gradient(145deg,#f8f5ed,#e0edf8);
+ color:#173653;
+ border-radius:20px;
+ box-shadow:0 20px 70px #0008;
+ margin:25px auto;
+}
+
+.card h2{
+ font-size:clamp(30px,6vw,43px);
+ font-weight:normal;
+ color:#204c76;
+ margin:12px 0 25px;
+}
+
+.card p{
+ font-size:16px;
+ line-height:1.9;
+}
+
+.card .gold{
+ color:#a67c36;
+ font:11px Arial;
+ letter-spacing:3px;
+}
+
+.wish{
+ padding:18px;
+ margin-top:22px;
+ border-left:3px solid #c99d4c;
+ background:#dce9f4;
+ border-radius:0 12px 12px 0;
+ text-align:left;
+}
+
+.memory{
+ display:inline-block;
+ padding:16px;
+ margin:8px;
+ border-radius:12px;
+ background:#dce9f4;
+ color:#214a70;
+ min-width:130px;
+}
+
+.memory span{font-size:30px;display:block;margin-bottom:10px}
+
+.heart{
+ font-size:55px;
+ animation:heartbeat 1s infinite;
+}
+
+@keyframes heartbeat{
+ 50%{transform:scale(1.2)}
+}
+
+.footer{
+ font:10px Arial;
+ color:#b8d3ec;
+ letter-spacing:3px;
+ margin-top:35px;
+}
 </style>
 </head>
+
 <body>
-<canvas id="sky"></canvas>
-<main>
- <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
- <h1>Hello, <span>2027</span> ✨</h1>
+
+<canvas id="fireworks"></canvas>
+<div id="flowers"></div>
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+
+ <div class="small">A NEW YEAR GIFT</div>
+
+ <h1>LOVE <span>💙</span></h1>
+
  <p class="subtitle">
- Before the year begins, there's a little note<br>
- I want you to open. It's just for you.
+ Someone special is waiting for you...
  </p>
- <div class="stars">✦　✧　✦</div>
 
- <div class="envelope" id="envelope" role="button" tabindex="0">
-  <div class="flap"></div>
-  <div class="seal">✦</div>
+ <div class="gift" onclick="openGift()">
+  <div class="gift-lid"></div>
+  <div class="bow"></div>
+  <div class="gift-body"></div>
+  <div class="gift-label">LOVE</div>
  </div>
- <div class="tap" id="tap">TAP THE ENVELOPE TO OPEN</div>
 
- <article class="letter" id="letter">
-  <div style="font:11px Arial;letter-spacing:3px;color:#6684a2">
-   A NOTE FOR THE NEW YEAR · 2027
+ <button onclick="openGift()">OPEN YOUR GIFT 🎁</button>
+
+ <div class="footer">MADE WITH LOVE · 2027</div>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+ <div class="small">SURPRISE!</div>
+
+ <h1>BOOM! 🎆</h1>
+
+ <p class="subtitle">
+ A new year, a new chapter,
+ and more beautiful moments waiting for us.
+ </p>
+
+ <div class="heart">💙</div>
+
+ <button onclick="nextPage(3)">NEXT SURPRISE →</button>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+ <div class="card">
+
+  <div class="gold">A LETTER FROM MY HEART</div>
+
+  <h2>To my LOVE, 💙</h2>
+
+  <p>
+  As we welcome another year, I want you to know
+  how thankful I am to have you in my life.
+  </p>
+
+  <p>
+  Thank you for every conversation, every laugh,
+  every little moment, and every memory we've
+  created together.
+  </p>
+
+  <p>
+  I hope this year brings you happiness, peace,
+  success, and everything your heart has been
+  wishing for.
+  </p>
+
+  <p>
+  I know we won't always have perfect days,
+  but I hope we continue to understand each other,
+  support each other, and choose to grow together.
+  </p>
+
+  <p>
+  No matter what this new year brings,
+  I hope we make more beautiful memories
+  and give each other more reasons to smile.
+  </p>
+
+  <p style="font-style:italic;color:#315c82">
+  Happy New Year, love. I love you. 💙
+  </p>
+
+ </div>
+
+ <button onclick="nextPage(4)">NEXT SURPRISE →</button>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+ <div class="card">
+
+  <div class="gold">MY WISHES FOR US</div>
+
+  <h2>Our 2027 Chapter ✨</h2>
+
+  <div class="memory">
+   <span>💙</span>
+   More love
   </div>
-  <h2>To my favorite person,</h2>
 
-  <p>
-  As another year begins, I just want you to know how grateful
-  I am that you're part of my life. Thank you for the little
-  moments, the conversations, the laughs, and even the ordinary
-  days that feel a little more special because I get to share
-  them with you.
-  </p>
+  <div class="memory">
+   <span>🌷</span>
+   More memories
+  </div>
 
-  <p>
-  I hope this year brings you more reasons to smile, new
-  experiences to enjoy, courage when things get difficult,
-  and opportunities that remind you how capable you are.
-  I hope you never forget that you deserve kindness, peace,
-  and all the good things you're working toward.
-  </p>
+  <div class="memory">
+   <span>🌟</span>
+   More adventures
+  </div>
 
-  <p>
-  I can't promise that every day will be perfect, but I can
-  promise to keep choosing patience, honesty, understanding,
-  and effort. Let's make more memories, celebrate each other's
-  wins, and keep growing one day at a time.
-  </p>
+  <div class="memory">
+   <span>🤍</span>
+   More understanding
+  </div>
+
+  <div class="memory">
+   <span>♾️</span>
+   More moments together
+  </div>
 
   <div class="wish">
-   <strong>MY WISH FOR YOU THIS 2027</strong>
    <p>
-   May your heart feel lighter, your dreams feel closer,
-   and your days be filled with genuine happiness.
-   Whatever this year brings, I hope you remember
-   how appreciated you are.
+   My wish is that we continue to be each other's
+   reason to smile, even on the simplest days.
+   May we always find reasons to appreciate
+   what we have.
    </p>
   </div>
 
-  <p class="signature">
-   Happy New Year, love. Here's to another chapter. 💙
-  </p>
+ </div>
 
-  <button onclick="resetLetter()">READ IT AGAIN ↗</button>
- </article>
+ <button onclick="nextPage(5)">ONE LAST SURPRISE →</button>
 
- <div class="footer">MADE WITH CARE · NEW YEAR 2027</div>
-</main>
+</section>
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page5">
+
+ <div class="small">HERE'S TO US</div>
+
+ <h1>HAPPY NEW YEAR!</h1>
+
+ <h1><span>2027</span> 🎆</h1>
+
+ <div class="heart">❤️</div>
+
+ <p class="subtitle">
+ Another year, another chapter,
+ and another chance to make beautiful memories.
+ </p>
+
+ <h2 style="color:#ffe3a1;font-weight:normal">
+ I LOVE YOU, LOVE! 💙
+ </h2>
+
+ <p class="subtitle">
+ Thank you for being part of my world.
+ </p>
+
+ <div class="footer">FOREVER A SPECIAL CHAPTER</div>
+
+</section>
 
 <script>
-const canvas=document.getElementById("sky");
+
+/* PAGE NAVIGATION */
+
+function nextPage(number){
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ const page=document.getElementById("page"+number);
+ page.classList.add("active");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ if(number===5){
+  grandFinale();
+ }else{
+  for(let i=0;i<5;i++){
+   setTimeout(launch,i*200);
+  }
+ }
+}
+
+/* OPEN GIFT */
+
+function openGift(){
+
+ for(let i=0;i<15;i++){
+  setTimeout(launch,i*100);
+ }
+
+ setTimeout(()=>{
+  nextPage(2);
+ },700);
+
+}
+
+/* FIREWORKS */
+
+const canvas=document.getElementById("fireworks");
 const ctx=canvas.getContext("2d");
-let stars=[];
+
+let W,H,rockets=[],particles=[];
 
 function resize(){
- canvas.width=innerWidth;
- canvas.height=innerHeight;
+ W=canvas.width=innerWidth;
+ H=canvas.height=innerHeight;
 }
+
 resize();
 window.addEventListener("resize",resize);
 
-for(let i=0;i<100;i++){
- stars.push({
-  x:Math.random()*innerWidth,
-  y:Math.random()*innerHeight,
-  r:Math.random()*1.8+.3,
-  a:Math.random()
+const colors=[
+ "#ffe3a1","#ff80bd","#a9d9ff",
+ "#ffffff","#c69bff","#ffb0a0"
+];
+
+function launch(){
+
+ rockets.push({
+  x:Math.random()*W,
+  y:H,
+  target:Math.random()*H*.55+40,
+  speed:Math.random()*4+6,
+  color:colors[Math.floor(Math.random()*colors.length)]
  });
+
+}
+
+function explode(x,y,color){
+
+ for(let i=0;i<110;i++){
+
+  const angle=Math.random()*Math.PI*2;
+  const speed=Math.random()*6+1;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:Math.random()*45+35,
+   color,
+   size:Math.random()*3+1
+  });
+
+ }
+
 }
 
 function animate(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
- stars.forEach(s=>{
-  s.a+=.025;
-  ctx.globalAlpha=.3+Math.abs(Math.sin(s.a))*.7;
-  ctx.fillStyle="#ffffff";
+
+ ctx.clearRect(0,0,W,H);
+
+ rockets.forEach((r,i)=>{
+
+  r.y-=r.speed;
+
+  ctx.fillStyle=r.color;
   ctx.beginPath();
-  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.arc(r.x,r.y,3,0,Math.PI*2);
   ctx.fill();
+
+  if(r.y<=r.target){
+   explode(r.x,r.y,r.color);
+   rockets.splice(i,1);
+  }
+
  });
+
+ particles=particles.filter(p=>p.life>0);
+
+ particles.forEach(p=>{
+
+  p.x+=p.vx;
+  p.y+=p.vy;
+
+  p.vx*=.985;
+  p.vy*=.985;
+  p.vy+=.035;
+
+  p.life--;
+
+  ctx.globalAlpha=Math.max(0,p.life/70);
+  ctx.fillStyle=p.color;
+  ctx.shadowBlur=12;
+  ctx.shadowColor=p.color;
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+
+ });
+
  ctx.globalAlpha=1;
+ ctx.shadowBlur=0;
+
  requestAnimationFrame(animate);
+
 }
+
 animate();
 
-const envelope=document.getElementById("envelope");
-const letter=document.getElementById("letter");
-const tap=document.getElementById("tap");
+/* RANDOM FIREWORKS */
 
-function openLetter(){
- if(envelope.classList.contains("open"))return;
- envelope.classList.add("open");
- tap.textContent="A LITTLE MESSAGE JUST FOR YOU...";
- setTimeout(()=>{
-  letter.classList.add("show");
-  letter.scrollIntoView({behavior:"smooth",block:"center"});
-  tap.style.display="none";
- },650);
+setInterval(launch,900);
+
+/* FLOATING FLOWERS */
+
+const flowerList=["🌸","🌷","🌹","🪷","💮","🌺","🌼"];
+
+function floatFlower(){
+
+ const flower=document.createElement("div");
+
+ flower.textContent=
+ flowerList[Math.floor(Math.random()*flowerList.length)];
+
+ flower.style.position="fixed";
+ flower.style.left=Math.random()*100+"vw";
+ flower.style.bottom="-60px";
+ flower.style.fontSize=(22+Math.random()*25)+"px";
+ flower.style.zIndex="5";
+ flower.style.pointerEvents="none";
+ flower.style.transition="transform 9s linear, opacity 9s";
+
+ document.getElementById("flowers").appendChild(flower);
+
+ requestAnimationFrame(()=>{
+  flower.style.transform=
+  "translateY(-120vh) rotate(600deg)";
+  flower.style.opacity="0";
+ });
+
+ setTimeout(()=>flower.remove(),9500);
+
 }
 
-envelope.addEventListener("click",openLetter);
-envelope.addEventListener("keydown",e=>{
- if(e.key==="Enter"||e.key===" "){
-  e.preventDefault();
-  openLetter();
+setInterval(floatFlower,650);
+
+/* GRAND FINALE */
+
+function grandFinale(){
+
+ for(let i=0;i<35;i++){
+  setTimeout(launch,i*130);
  }
-});
 
-function resetLetter(){
- letter.classList.remove("show");
- envelope.classList.remove("open");
- tap.style.display="block";
- tap.textContent="TAP THE ENVELOPE TO OPEN";
- envelope.scrollIntoView({behavior:"smooth",block:"center"});
+ for(let i=0;i<30;i++){
+  setTimeout(floatFlower,i*150);
+ }
+
 }
+
 </script>
+
 </body>
 </html>
+
 
 
 
